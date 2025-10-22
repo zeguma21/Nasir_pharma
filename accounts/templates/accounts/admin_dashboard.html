@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gradient-to-br from-indigo-900 via-blue-900 to-purple-900 text-white">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-opacity-30 backdrop-blur-md bg-gray-900/30 border-r border-gray-700 text-white flex flex-col sticky top-0 h-screen shadow-2xl">
+    <div class="text-center py-6 text-3xl font-extrabold border-b border-gray-700 tracking-wider">
+      <span class="text-blue-400">Nasir</span><span class="text-purple-400">Pharma</span>
+    </div>
+    <nav class="flex-1 px-5 py-6 space-y-2 text-sm font-semibold">
+      <a href="{% url 'admin_dashboard' %}"
+         class="block py-3 px-4 rounded-lg transition-all duration-300 hover:bg-gradient-to-r from-blue-600 to-purple-600">
+        🏠 Dashboard
+      </a>
+      <a href="{% url 'user_management' %}"
+         class="block py-3 px-4 rounded-lg transition-all duration-300 hover:bg-gradient-to-r from-blue-600 to-purple-600">
+        👥 User Management
+      </a>
+      <a href="{% url 'company_list' %}"
+         class="block py-3 px-4 rounded-lg transition-all duration-300 hover:bg-gradient-to-r from-blue-600 to-purple-600">
+        🏢 Company Management
+      </a>
+    </nav>
+    <div class="border-t border-gray-700 p-4 text-center text-xs text-gray-400">
+      © 2025 Nasir Pharma
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-10">
+    <div class="flex items-center justify-between mb-10">
+      <h1 class="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 drop-shadow-lg">
+        User Dashboard
+      </h1>
+      <span class="text-gray-300 text-sm bg-gray-800/40 px-4 py-2 rounded-full border border-gray-700 shadow-md">Welcome, Admin 👑</span>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Card 1 -->
+      <div
+        class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl shadow-xl p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-sm uppercase text-gray-100 font-semibold">Total Users</h2>
+            <p class="text-4xl font-extrabold mt-2 text-white">{{ total_users }}</p>
+          </div>
+          <div class="text-5xl text-white opacity-80">👥</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div
+        class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-xl p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-sm uppercase text-gray-100 font-semibold">Total Orders</h2>
+            <p class="text-4xl font-extrabold mt-2 text-white">{{ total_orders }}</p>
+          </div>
+          <div class="text-5xl text-white opacity-80">📦</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div
+        class="bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl shadow-xl p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-sm uppercase text-gray-100 font-semibold">Total Products</h2>
+            <p class="text-4xl font-extrabold mt-2 text-white">{{ total_products }}</p>
+          </div>
+          <div class="text-5xl text-white opacity-80">🧾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="my-12 border-t border-gray-700"></div>
+
+    <!-- Recent Activities -->
+    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
+      <h2 class="text-2xl font-bold mb-4 text-blue-300">Recent Activities</h2>
+      <p class="text-gray-200 text-sm leading-relaxed">
+        Monitor recent user logins, company registrations, and updates all in one place.
+      </p>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+          <p class="text-sm text-gray-300">👤 New user registered: <span class="text-white font-semibold">Ali Khan</span></p>
+          <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+          <p class="text-sm text-gray-300">🏢 New company added: <span class="text-white font-semibold">HealthCare Pvt Ltd</span></p>
+          <p class="text-xs text-gray-400 mt-1">5 hours ago</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+          <p class="text-sm text-gray-300">📦 Order processed by <span class="text-white font-semibold">Admin</span></p>
+          <p class="text-xs text-gray-400 mt-1">Yesterday</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

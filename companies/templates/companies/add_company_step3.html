@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Add Company - Step {{ step }}{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen items-center justify-center bg-[#0B1221] text-white">
+  <div class="bg-[#162033] p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">Add Company - Step {{ step }}</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="space-y-4">
+        {% for field in form %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium mb-1">
+              {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.errors %}
+              <p class="text-red-400 text-xs mt-1">{{ field.errors|striptags }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button type="submit" name="previous" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded transition">
+          Cancel
+        </button>
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition">
+          Finish
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Dark mode styling for inputs */
+  input, select, textarea {
+    background-color: #1E293B !important;
+    color: white !important;
+    border: 1px solid #334155 !important;
+    border-radius: 6px;
+    padding: 8px 10px;
+    width: 100%;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #94A3B8 !important;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #10B981 !important; /* Green focus color */
+    box-shadow: 0 0 5px #10B981;
+  }
+
+  /* Smooth transitions */
+  button {
+    transition: all 0.2s ease-in-out;
+  }
+
+  button:hover {
+    transform: translateY(-1px);
+  }
+</style>
+{% endblock %}

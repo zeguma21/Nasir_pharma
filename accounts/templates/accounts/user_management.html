@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Management{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-900 text-white">
+  
+  <!-- Sidebar -->
+  {% include 'accounts/admin_sidebar.html' %}
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6">
+    
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-white">User Management</h1>
+        <p class="text-sm text-gray-400">Manage your registered users</p>
+      </div>
+      <a href="{% url 'add_user' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow">
+        + Add User
+      </a>
+    </div>
+
+    <!-- Table Container -->
+    <div class="bg-gray-800 rounded-xl shadow-lg overflow-x-auto border border-gray-700">
+      <table class="min-w-full text-sm">
+        <thead class="bg-gray-700 text-gray-200 uppercase">
+          <tr>
+            <th class="px-4 py-3 text-left">Name</th>
+            <th class="px-4 py-3 text-left">Last Name</th>
+            <th class="px-4 py-3 text-left">CNIC</th>
+            <th class="px-4 py-3 text-left">Phone</th>
+            <th class="px-4 py-3 text-left">City</th>
+            <th class="px-4 py-3 text-left">Role</th>
+            <th class="px-4 py-3 text-left">Last Login</th>
+            <th class="px-4 py-3 text-center">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-700">
+          {% for user in users %}
+          <tr class="hover:bg-gray-700 transition">
+            <td class="px-4 py-3">{{ user.first_name }}</td>
+            <td class="px-4 py-3">{{ user.last_name }}</td>
+            <td class="px-4 py-3">{{ user.cnic }}</td>
+            <td class="px-4 py-3">{{ user.phone }}</td>
+            <td class="px-4 py-3">{{ user.city }}</td>
+            <td class="px-4 py-3">
+              {% if user.is_staff %}
+                <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs">Admin</span>
+              {% else %}
+                <span class="bg-green-600 text-white px-2 py-1 rounded text-xs">User</span>
+              {% endif %}
+            </td>
+            <td class="px-4 py-3">{{ user.last_login|date:"M d, Y H:i" }}</td>
+            <td class="px-4 py-3 text-center space-x-2">
+              <a href="{% url 'edit_user' user.id %}" class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm shadow">
+                Edit
+              </a>
+              <a href="{% url 'delete_user' user.id %}" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm shadow">
+                Delete
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="text-center py-6 text-gray-400">No users found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

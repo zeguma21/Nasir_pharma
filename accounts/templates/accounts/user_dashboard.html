@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div class="min-h-screen p-6 bg-gray-100">
+    <h1 class="text-3xl font-bold mb-6">Welcome {{ request.user.username }}</h1>
+    <p>Your personal data will appear here.</p>
+</div>
+{% endblock %}

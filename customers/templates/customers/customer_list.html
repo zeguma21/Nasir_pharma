@@ -1,0 +1,49 @@
+{% extends 'accounts/base_admin.html' %}
+{% block title %}Customer List{% endblock %}
+{% block content %}
+
+<div class="flex min-h-screen">
+  {% include 'accounts/admin_sidebar.html' %}
+
+  <div class="flex-1 p-6 bg-gray-50">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Customer Management</h2>
+      <a href="{% url 'add_customer' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow">
+        + Add Customer
+      </a>
+    </div>
+
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+      <table class="w-full border-collapse">
+        <thead class="bg-gray-100 text-gray-700">
+          <tr>
+            <th class="py-3 px-4 text-left">#</th>
+            <th class="py-3 px-4 text-left">Name</th>
+            <th class="py-3 px-4 text-left">Email</th>
+            <th class="py-3 px-4 text-left">Phone</th>
+            <th class="py-3 px-4 text-left">Address</th>
+            <th class="py-3 px-4 text-left">Date Added</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for customer in customers %}
+          <tr class="border-t hover:bg-gray-50">
+            <td class="py-2 px-4">{{ forloop.counter }}</td>
+            <td class="py-2 px-4 font-medium">{{ customer.name }}</td>
+            <td class="py-2 px-4">{{ customer.email }}</td>
+            <td class="py-2 px-4">{{ customer.phone }}</td>
+            <td class="py-2 px-4">{{ customer.address|default:"-" }}</td>
+            <td class="py-2 px-4 text-sm text-gray-500">{{ customer.created_at|date:"M d, Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="py-4 text-center text-gray-500">No customers found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

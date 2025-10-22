@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Company List{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-900 text-white">
+  {% include 'accounts/admin_sidebar.html' %}
+
+  <div class="flex-1 p-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-white">All companies are here</h1>
+        <p class="text-sm text-gray-300">Manage your companies</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="{% url 'add_company' %}" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded transition">
+          Add Company
+        </a>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <form method="get" class="flex flex-wrap gap-3 mb-6">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search company..." 
+             class="border border-gray-600 bg-gray-800 text-white px-3 py-2 rounded w-64 placeholder-gray-400">
+      
+      <select name="type" class="border border-gray-600 bg-gray-800 text-white px-3 py-2 rounded">
+        <option value="all">All types</option>
+        <option value="manufacturer" {% if selected_type == "manufacturer" %}selected{% endif %}>Manufacturer</option>
+        <option value="distributor" {% if selected_type == "distributor" %}selected{% endif %}>Distributor</option>
+        <option value="local" {% if selected_type == "local" %}selected{% endif %}>Local</option>
+        <option value="multinational" {% if selected_type == "multinational" %}selected{% endif %}>Multinational</option>
+        <option value="importer" {% if selected_type == "importer" %}selected{% endif %}>Importer</option>
+      </select>
+
+      <select name="status" class="border border-gray-600 bg-gray-800 text-white px-3 py-2 rounded">
+        <option value="all">All statuses</option>
+        <option value="active" {% if selected_status == "active" %}selected{% endif %}>Active</option>
+        <option value="non_active" {% if selected_status == "non_active" %}selected{% endif %}>Non-active</option>
+        <option value="suspended" {% if selected_status == "suspended" %}selected{% endif %}>Suspended</option>
+      </select>
+
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition">Filter</button>
+    </form>
+
+    <!-- Table -->
+    <div class="bg-gray-800 shadow rounded overflow-x-auto">
+      <table class="min-w-full text-sm text-left">
+        <thead class="bg-gray-700 text-gray-200 uppercase">
+          <tr>
+            <th class="px-4 py-3">Code</th>
+            <th class="px-4 py-3">Name</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Contact Person</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Action</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-100">
+          {% for c in companies %}
+          <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+            <td class="px-4 py-3">{{ c.code }}</td>
+            <td class="px-4 py-3">
+              <a class="text-blue-400 hover:underline" href="{% url 'company_detail' c.pk %}">{{ c.name }}</a>
+            </td>
+            <td class="px-4 py-3">{{ c.get_company_type_display }}</td>
+            <td class="px-4 py-3">{{ c.primary_contact }}</td>
+            <td class="px-4 py-3">{{ c.get_status_display }}</td>
+            <td class="px-4 py-3">
+              <a href="{% url 'edit_company' c.pk %}" class="text-yellow-400 hover:text-yellow-300 mr-3">Edit</a>
+              <form action="{% url 'delete_company' c.pk %}" method="post" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="text-red-500 hover:text-red-400">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center py-6 text-gray-400">No companies found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

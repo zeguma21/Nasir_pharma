@@ -1,0 +1,64 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block content %}
+<div class="flex min-h-screen bg-gray-900">
+  {% include 'admin_panel/admin_sidebar.html' %}
+  <div class="flex-1 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h1 class="text-3xl font-bold text-white">All Orders are here</h1>
+        <p class="text-sm text-gray-400">Manage and track orders</p>
+      </div>
+      <a href="{% url 'create_order' %}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">Create Order</a>
+    </div>
+
+    <form method="get" class="mb-4 flex gap-3">
+      <input name="q" value="{{ q }}" placeholder="Search by ID or customer..." class="px-3 py-2 rounded bg-gray-800 border border-gray-700 text-white w-64"/>
+      <select name="status" class="px-3 py-2 rounded bg-gray-800 border border-gray-700 text-white">
+        <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All statuses</option>
+        <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="confirmed" {% if selected_status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+        <option value="completed" {% if selected_status == 'completed' %}selected{% endif %}>Completed</option>
+        <option value="cancelled" {% if selected_status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+      </select>
+      
+      <button class="bg-blue-600 text-white px-3 py-2 rounded">Filter</button>
+    </form>
+
+    <div class="bg-gray-800 rounded-lg overflow-x-auto border border-gray-700">
+      <table class="min-w-full text-sm">
+        <thead class="bg-gray-700 text-gray-200">
+          <tr>
+            <th class="px-4 py-3">ID</th>
+            <th class="px-4 py-3">Customer</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Total</th>
+            <th class="px-4 py-3">Remaining</th>
+            <th class="px-4 py-3">Created</th>
+            <th class="px-4 py-3">Action</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-100">
+          {% for o in orders %}
+          <tr class="border-t border-gray-700 hover:bg-gray-700">
+            <td class="px-4 py-3">{{ o.id }}</td>
+            <td class="px-4 py-3">{{ o.customer.name }}</td>
+            <td class="px-4 py-3">{{ o.get_status_display }}</td>
+            <td class="px-4 py-3">{{ o.total_amount }}</td>
+            <td class="px-4 py-3">{{ o.remaining_amount }}</td>
+            <td class="px-4 py-3 text-sm text-gray-400">{{ o.created_at|date:"M d, Y H:i" }}</td>
+            <td class="px-4 py-3">
+              <a href="{% url 'edit_order' o.pk %}" class="text-yellow-400 mr-3">Edit</a>
+              <form method="post" action="{% url 'delete_order' o.pk %}" class="inline">{% csrf_token %}
+                <button type="submit" class="text-red-500">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="py-6 text-center text-gray-400">No orders found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+<div class="w-64 bg-gray-900 text-gray-100 flex flex-col min-h-screen shadow-lg">
+    <!-- Logo / Title -->
+    <div class="flex items-center justify-center h-20 border-b border-gray-800">
+        <h1 class="text-2xl font-bold tracking-wide">Admin Panel</h1>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="flex-1 px-4 py-6 space-y-2">
+        <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 {% if request.path == '/dashboard/' %}bg-gray-800{% endif %}">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'company_list' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 {% if request.path == '/companies/' %}bg-gray-800{% endif %}">
+            <i class="fa-solid fa-building"></i>
+            <span>Companies</span>
+        </a>
+
+        <a href="{% url 'town_list' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 {% if request.path == '/towns/' %}bg-gray-800{% endif %}">
+            <i class="fa-solid fa-city"></i>
+            <span>Towns</span>
+        </a>
+
+        <a href="{% url 'sector_list' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 {% if request.path == '/sectors/' %}bg-gray-800{% endif %}">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>Sectors</span>
+        </a>
+
+        <a href="{% url 'order_list' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 {% if request.path == '/orders/' %}bg-gray-800{% endif %}">
+            <i class="fa-solid fa-box"></i>
+            <span>Orders</span>
+        </a>
+
+        <a href="{% url 'user_management' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 {% if request.path == '/accounts/user-management/' %}bg-gray-800{% endif %}">
+            <i class="fa-solid fa-users"></i>
+            <span>Users</span>
+        </a>
+    </nav>
+
+    <!-- Logout Button -->
+    <div class="border-t border-gray-800 p-4">
+        <a href="{% url 'logout' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-red-600 bg-red-700 text-white justify-center">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+
+<!-- FontAwesome (icons) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

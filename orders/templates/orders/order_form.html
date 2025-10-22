@@ -1,0 +1,44 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex justify-center items-start py-12">
+  {% include 'admin_panel/admin_sidebar.html' %}
+  <div class="max-w-2xl w-full mx-auto bg-gray-800 rounded-2xl p-8 border border-gray-700 shadow-xl">
+    <h2 class="text-2xl font-bold text-white mb-6 text-center">
+      {{ title|default:"Create New Order" }}
+    </h2>
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      {% for field in form %}
+        <div>
+          <label class="block text-sm text-gray-300 mb-1">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <p class="text-red-400 text-xs mt-1">{{ field.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="flex justify-between mt-6">
+        <a href="{% url 'order_list' %}" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg font-semibold text-white">
+          Cancel
+        </a>
+        <button type="submit" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg font-semibold text-white">
+          Save Order
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(document).ready(function() {
+      $('select').select2({
+          placeholder: 'Select Customer',
+          allowClear: true
+      });
+  });
+</script>

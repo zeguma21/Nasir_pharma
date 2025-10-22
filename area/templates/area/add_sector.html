@@ -1,0 +1,38 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex justify-center items-center px-4">
+  <div class="bg-gray-800/80 backdrop-blur-xl border border-gray-700 rounded-2xl shadow-2xl w-full max-w-lg p-8 transition hover:shadow-gray-700/30">
+    
+    <h2 class="text-3xl font-extrabold text-white text-center mb-6 tracking-wide">
+      🏙️ Add New Sector
+    </h2>
+
+    <form method="POST" class="space-y-6">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="group">
+        <label class="block text-gray-300 text-sm mb-2 font-semibold tracking-wide">{{ field.label }}</label>
+        <div class="bg-gray-900/60 border border-gray-700 rounded-lg focus-within:ring-2 focus-within:ring-green-500 transition-all">
+          {{ field }}
+        </div>
+        {% if field.errors %}
+          <p class="text-red-400 text-xs mt-1">{{ field.errors|join:", " }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <div class="flex justify-between items-center pt-4">
+        <button type="submit"
+          class="bg-green-600 hover:bg-green-700 active:scale-95 text-white px-6 py-2.5 rounded-lg shadow-md font-medium transition-all duration-200">
+          💾 Save Sector
+        </button>
+
+        <a href="{% url 'sector_list' %}"
+          class="text-gray-400 hover:text-white hover:underline font-medium transition-all">
+          ← Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
